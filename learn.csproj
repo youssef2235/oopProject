@@ -1,14 +1,71 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<!-- ===== ملف إعدادات المشروع (Project Configuration File) ===== -->
+<!-- 
+  هذا الملف يحدد إعدادات المشروع في .NET
+  يحتوي على معلومات مهمة مثل:
+  - نوع المشروع
+  - إصدار .NET المستخدم
+  - المكتبات المطلوبة
+  - إعدادات البناء
+-->
 
+<!-- تعريف المشروع -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 
+    Sdk: نوع المشروع
+    Microsoft.NET.Sdk: مشروع .NET قياسي
+    يمكن أن يكون: Microsoft.NET.Sdk.Web (مشروع ويب)
+  -->
+
+  <!-- مجموعة الخصائص الأساسية -->
   <PropertyGroup>
+    <!-- نوع المخرجات -->
+    <!-- Exe: تطبيق تنفيذي مستقل (يمكن تشغيله مباشرة) -->
+    <!-- WinExe: تطبيق ويندوز (بدون نافذة كونسول) -->
+    <!-- Library: مكتبة (لا يمكن تشغيلها مباشرة) -->
     <OutputType>Exe</OutputType>
+    
+    <!-- إطار العمل المستهدف -->
+    <!-- net9.0: أحدث إصدار من .NET (2024) -->
+    <!-- net8.0: الإصدار السابق -->
+    <!-- net7.0: إصدار أقدم -->
+    <!-- net6.0: إصدار LTS (دعم طويل المدى) -->
     <TargetFramework>net9.0</TargetFramework>
+    
+    <!-- تفعيل الاستيراد التلقائي -->
+    <!-- enable: استيراد تلقائي للمكتبات الأساسية مثل System -->
+    <!-- هذا يوفر عليك كتابة using System; في كل ملف -->
     <ImplicitUsings>enable</ImplicitUsings>
+    
+    <!-- تفعيل فحص القيم الفارغة -->
+    <!-- enable: فحص صارم للقيم الفارغة -->
+    <!-- هذا يساعد في اكتشاف الأخطاء المتعلقة بـ null -->
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- مجموعة العناصر (المكتبات والمراجع) -->
   <ItemGroup>
+    <!-- مرجع حزمة NuGet -->
+    <!-- 
+      PackageReference: مرجع لحزمة خارجية
+      Include: اسم الحزمة
+      Version: إصدار الحزمة
+    -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.8" />
+    
+    <!-- 
+      هذه المكتبة توفر:
+      - ServiceCollection: لإدارة الخدمات
+      - AddScoped: لإضافة خدمات محدودة النطاق
+      - BuildServiceProvider: لبناء حاوية الخدمات
+      - GetService: للحصول على خدمات من الحاوية
+    -->
   </ItemGroup>
 
+  <!-- 
+    ملاحظات مهمة:
+    1. يمكن إضافة مكتبات أخرى حسب الحاجة
+    2. يمكن تغيير إصدار .NET حسب المتطلبات
+    3. يمكن إضافة إعدادات بناء إضافية
+    4. يمكن إضافة ملفات أخرى للمشروع
+  -->
 </Project>
